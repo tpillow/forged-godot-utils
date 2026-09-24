@@ -32,6 +32,7 @@ func _ready() -> void:
 func _refresh() -> void:
 	if !is_node_ready():
 		return
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = Vector2(radius * 2 + line_width, radius * 2 + line_width)
 	queue_redraw()
 
