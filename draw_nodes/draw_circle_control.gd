@@ -32,10 +32,11 @@ func _ready() -> void:
 func _refresh() -> void:
 	if !is_node_ready():
 		return
-	size = Vector2.ZERO
+	size = Vector2(radius * 2 + line_width, radius * 2 + line_width)
 	queue_redraw()
 
 func _draw() -> void:
+	var pos := Vector2(radius + line_width / 2.0, radius + line_width / 2.0)
 	if fill_color != Color.TRANSPARENT:
-		draw_circle(Vector2.ZERO, radius, fill_color, true)
-	draw_circle(Vector2.ZERO, radius, line_color, false, line_width)
+		draw_circle(pos, radius, fill_color, true)
+	draw_circle(pos, radius, line_color, false, line_width)
